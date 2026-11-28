@@ -1,58 +1,60 @@
-"""Live FPV gesture recognition dashboard.  Q = quit."""
+"""Live FPV gesture recognition dashboard (webcam or video file).  Q = quit.
+
+    python src/realtime.py --model results/models/svm.joblib                 # webcam 0
+    python src/realtime.py --source clip.mp4 --save outputs/annotated.mp4 --headless
+
+Temporal smoothing: the displayed label is the majority vote of the last `--smooth` frame predictions,
+which suppresses single-frame flicker caused by head-motion blur.
+"""
 import argparse
+import collections
 import os
+import sys
 import time
 
 import cv2
-import joblib
-import numpy as np
 
-from features import extract
-from segmentation import hand_roi
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from recognizer import GestureRecognizer, draw  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="models/svm.joblib")
-    ap.add_argument("--camera", type=int, default=0)
-    ap.add_argument("--calib", default="camera.npz")
-    ap.add_argument("--min-conf", type=float, default=0.6)
+    ap.add_argument("--model", default="results/models/svm.joblib")
+    ap.add_argument("--source", default="0", help="camera index or video path")
+    ap.add_argument("--calib", default=None, help="camera.npz from scripts/calibrate_camera.py")
+    ap.add_argument("--min-conf", type=float, default=0.5)
+    ap.add_argument("--smooth", type=int, default=5)
+    ap.add_argument("--save", default=None)
+    ap.add_argument("--headless", action="store_true")
     args = ap.parse_args()
 
-    model = joblib.load(args.model)
-    calib = np.load(args.calib) if os.path.exists(args.calib) else None
-    cap = cv2.VideoCapture(args.camera)
-    prev = time.time()
-
+    rec = GestureRecognizer(args.model, args.calib, args.min_conf)
+    cap = cv2.VideoCapture(int(args.source) if args.source.isdigit() else args.source)
+    writer, hist, prev = None, collections.deque(maxlen=args.smooth), time.time()
     while True:
         ok, frame = cap.read()
         if not ok:
             break
-        if calib is not None:
-            frame = cv2.undistort(frame, calib["K"], calib["dist"])
-        label = "NO HAND"
-        roi = hand_roi(frame)
-        if roi:
-            x, y, w, h = roi[2]
-            feat = extract(frame)
-            if feat is not None:
-                probs = model.predict_proba([feat])[0]
-                i = int(np.argmax(probs))
-                label = (f"{model.classes_[i].upper()} {probs[i]:.0%}"
-                         if probs[i] >= args.min_conf else "UNCERTAIN")
-            cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 255), 2)
+        res = rec.predict(frame)
+        hist.append(res["label"])
+        res["label"] = collections.Counter(hist).most_common(1)[0][0]
         now = time.time()
-        fps, prev = 1 / max(now - prev, 1e-6), now
-        cv2.putText(frame, f"[ GESTURE: {label} ]", (10, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.9,
-                    (255, 255, 255), 2)
-        cv2.putText(frame, f"{fps:.0f} FPS", (frame.shape[1] - 120, 35),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
-        cv2.imshow("FPV Gesture Recognition", frame)
-        if cv2.waitKey(1) & 0xFF == ord("q"):
-            break
-
+        fps, prev = 1.0 / max(now - prev, 1e-6), now
+        view = draw(frame, res, fps)
+        if args.save:
+            if writer is None:
+                writer = cv2.VideoWriter(args.save, cv2.VideoWriter_fourcc(*"mp4v"), 25, view.shape[1::-1])
+            writer.write(view)
+        if not args.headless:
+            cv2.imshow("FPV Gesture Recognition", view)
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
     cap.release()
-    cv2.destroyAllWindows()
+    if writer:
+        writer.release()
+    if not args.headless:
+        cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
