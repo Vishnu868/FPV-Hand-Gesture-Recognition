@@ -1,0 +1,16 @@
+Majority class - baselines - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.0000    0.0000    0.0000       150
+        fist     0.0000    0.0000    0.0000       150
+       peace     0.0000    0.0000    0.0000       150
+        stop     0.0000    0.0000    0.0000       150
+        like     0.0000    0.0000    0.0000       150
+          ok     0.0000    0.0000    0.0000       150
+         one     0.0000    0.0000    0.0000       150
+       three     0.1257    0.9600    0.2222       150
+
+   micro avg     0.1257    0.1200    0.1228      1200
+   macro avg     0.0157    0.1200    0.0278      1200
+weighted avg     0.0157    0.1200    0.0278      1200

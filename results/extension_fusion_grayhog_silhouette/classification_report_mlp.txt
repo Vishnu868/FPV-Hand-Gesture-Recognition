@@ -1,0 +1,16 @@
+MLP - extension_fusion_grayhog_silhouette - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.9038    0.9400    0.9216       150
+        fist     0.9484    0.9800    0.9639       150
+       peace     0.6434    0.6133    0.6280       150
+        stop     0.8601    0.8200    0.8396       150
+        like     0.9527    0.9400    0.9463       150
+          ok     0.9058    0.8333    0.8681       150
+         one     0.7834    0.8200    0.8013       150
+       three     0.6750    0.7200    0.6968       150
+
+    accuracy                         0.8333      1200
+   macro avg     0.8341    0.8333    0.8332      1200
+weighted avg     0.8341    0.8333    0.8332      1200

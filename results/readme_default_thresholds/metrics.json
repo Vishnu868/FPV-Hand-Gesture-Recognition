@@ -1,0 +1,891 @@
+{
+  "knn": {
+    "n": 1200,
+    "accuracy": 0.3825,
+    "accuracy_95ci": [
+      0.35333333333333333,
+      0.4075208333333333
+    ],
+    "balanced_accuracy": 0.38249999999999995,
+    "macro_precision": 0.3990492052772534,
+    "macro_recall": 0.38249999999999995,
+    "macro_f1": 0.3902026065874506,
+    "per_class": {
+      "palm": {
+        "precision": 0.38848920863309355,
+        "recall": 0.36,
+        "f1": 0.3737024221453287,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.5131578947368421,
+        "recall": 0.52,
+        "f1": 0.5165562913907285,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.3106060606060606,
+        "recall": 0.2733333333333333,
+        "f1": 0.2907801418439716,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.39622641509433965,
+        "recall": 0.42,
+        "f1": 0.4077669902912621,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5333333333333333,
+        "f1": 0.5517241379310345,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.3893129770992366,
+        "recall": 0.34,
+        "f1": 0.36298932384341637,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.28289473684210525,
+        "recall": 0.2866666666666667,
+        "f1": 0.2847682119205298,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.3402777777777778,
+        "recall": 0.32666666666666666,
+        "f1": 0.3333333333333333,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        54,
+        8,
+        10,
+        17,
+        6,
+        18,
+        14,
+        13,
+        10
+      ],
+      [
+        6,
+        78,
+        7,
+        10,
+        13,
+        7,
+        11,
+        12,
+        6
+      ],
+      [
+        11,
+        10,
+        41,
+        19,
+        7,
+        13,
+        24,
+        24,
+        1
+      ],
+      [
+        12,
+        11,
+        10,
+        63,
+        6,
+        7,
+        22,
+        11,
+        8
+      ],
+      [
+        4,
+        12,
+        10,
+        3,
+        80,
+        11,
+        18,
+        7,
+        5
+      ],
+      [
+        21,
+        15,
+        7,
+        22,
+        4,
+        51,
+        9,
+        14,
+        7
+      ],
+      [
+        15,
+        10,
+        21,
+        15,
+        14,
+        10,
+        43,
+        14,
+        8
+      ],
+      [
+        16,
+        8,
+        26,
+        10,
+        10,
+        14,
+        11,
+        49,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.9575,
+    "accuracy_on_segmented": 0.39947780678851175,
+    "macro_f1_on_segmented": 0.39887555825970494,
+    "model": "K-Nearest Neighbours",
+    "best_params": {
+      "n_neighbors": 5,
+      "weights": "distance"
+    },
+    "validation_search": [
+      {
+        "params": {
+          "n_neighbors": 3,
+          "weights": "uniform"
+        },
+        "val_macro_f1": 0.3791539724093939,
+        "val_accuracy": 0.37666666666666665,
+        "fit_seconds": 2.69
+      },
+      {
+        "params": {
+          "n_neighbors": 3,
+          "weights": "distance"
+        },
+        "val_macro_f1": 0.39477893574815964,
+        "val_accuracy": 0.38666666666666666,
+        "fit_seconds": 2.25
+      },
+      {
+        "params": {
+          "n_neighbors": 5,
+          "weights": "uniform"
+        },
+        "val_macro_f1": 0.3815102085424301,
+        "val_accuracy": 0.38,
+        "fit_seconds": 2.42
+      },
+      {
+        "params": {
+          "n_neighbors": 5,
+          "weights": "distance"
+        },
+        "val_macro_f1": 0.4004473147363936,
+        "val_accuracy": 0.3933333333333333,
+        "fit_seconds": 1.55
+      },
+      {
+        "params": {
+          "n_neighbors": 9,
+          "weights": "uniform"
+        },
+        "val_macro_f1": 0.3747439118866911,
+        "val_accuracy": 0.37166666666666665,
+        "fit_seconds": 2.17
+      },
+      {
+        "params": {
+          "n_neighbors": 9,
+          "weights": "distance"
+        },
+        "val_macro_f1": 0.38871954065202563,
+        "val_accuracy": 0.38333333333333336,
+        "fit_seconds": 1.64
+      },
+      {
+        "params": {
+          "n_neighbors": 15,
+          "weights": "uniform"
+        },
+        "val_macro_f1": 0.38241413092623444,
+        "val_accuracy": 0.37833333333333335,
+        "fit_seconds": 1.84
+      },
+      {
+        "params": {
+          "n_neighbors": 15,
+          "weights": "distance"
+        },
+        "val_macro_f1": 0.3821130180171133,
+        "val_accuracy": 0.375,
+        "fit_seconds": 1.88
+      }
+    ],
+    "train_samples": 10297,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 1.3898134550004215
+  },
+  "svm": {
+    "n": 1200,
+    "accuracy": 0.4375,
+    "accuracy_95ci": [
+      0.41,
+      0.4658333333333333
+    ],
+    "balanced_accuracy": 0.4375,
+    "macro_precision": 0.4570333739377248,
+    "macro_recall": 0.4375,
+    "macro_f1": 0.4411909661259338,
+    "per_class": {
+      "palm": {
+        "precision": 0.5686274509803921,
+        "recall": 0.38666666666666666,
+        "f1": 0.4603174603174603,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.49489795918367346,
+        "recall": 0.6466666666666666,
+        "f1": 0.5606936416184971,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.3888888888888889,
+        "recall": 0.28,
+        "f1": 0.32558139534883723,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.4830508474576271,
+        "recall": 0.38,
+        "f1": 0.4253731343283582,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.550561797752809,
+        "recall": 0.6533333333333333,
+        "f1": 0.5975609756097561,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.4485294117647059,
+        "recall": 0.4066666666666667,
+        "f1": 0.42657342657342656,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.3475609756097561,
+        "recall": 0.38,
+        "f1": 0.3630573248407643,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.3741496598639456,
+        "recall": 0.36666666666666664,
+        "f1": 0.37037037037037035,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        58,
+        16,
+        8,
+        5,
+        13,
+        16,
+        16,
+        8,
+        10
+      ],
+      [
+        3,
+        97,
+        0,
+        6,
+        9,
+        10,
+        10,
+        9,
+        6
+      ],
+      [
+        8,
+        12,
+        42,
+        14,
+        10,
+        13,
+        24,
+        26,
+        1
+      ],
+      [
+        6,
+        15,
+        12,
+        57,
+        9,
+        10,
+        16,
+        17,
+        8
+      ],
+      [
+        2,
+        9,
+        4,
+        4,
+        98,
+        9,
+        9,
+        10,
+        5
+      ],
+      [
+        10,
+        13,
+        3,
+        9,
+        19,
+        61,
+        15,
+        13,
+        7
+      ],
+      [
+        8,
+        18,
+        11,
+        16,
+        14,
+        9,
+        57,
+        9,
+        8
+      ],
+      [
+        7,
+        16,
+        28,
+        7,
+        6,
+        8,
+        17,
+        55,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.9575,
+    "accuracy_on_segmented": 0.45691906005221933,
+    "macro_f1_on_segmented": 0.4512349861740119,
+    "model": "SVM (RBF)",
+    "best_params": {
+      "C": 1
+    },
+    "validation_search": [
+      {
+        "params": {
+          "C": 1
+        },
+        "val_macro_f1": 0.45560410776950155,
+        "val_accuracy": 0.4533333333333333,
+        "fit_seconds": 59.53
+      },
+      {
+        "params": {
+          "C": 3
+        },
+        "val_macro_f1": 0.44015178000290345,
+        "val_accuracy": 0.435,
+        "fit_seconds": 70.32
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_macro_f1": 0.4363255178427233,
+        "val_accuracy": 0.43166666666666664,
+        "fit_seconds": 74.79
+      },
+      {
+        "params": {
+          "C": 30
+        },
+        "val_macro_f1": 0.43945485972866327,
+        "val_accuracy": 0.435,
+        "fit_seconds": 69.2
+      }
+    ],
+    "train_samples": 10297,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 1.7102622100003373
+  },
+  "rf": {
+    "n": 1200,
+    "accuracy": 0.4083333333333333,
+    "accuracy_95ci": [
+      0.37833333333333335,
+      0.435
+    ],
+    "balanced_accuracy": 0.4083333333333333,
+    "macro_precision": 0.418833552741189,
+    "macro_recall": 0.4083333333333333,
+    "macro_f1": 0.40653753809212834,
+    "per_class": {
+      "palm": {
+        "precision": 0.45454545454545453,
+        "recall": 0.4,
+        "f1": 0.425531914893617,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.4624277456647399,
+        "recall": 0.5333333333333333,
+        "f1": 0.4953560371517028,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.3611111111111111,
+        "recall": 0.26,
+        "f1": 0.3023255813953488,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.4672131147540984,
+        "recall": 0.38,
+        "f1": 0.41911764705882354,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.46638655462184875,
+        "recall": 0.74,
+        "f1": 0.5721649484536082,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.4263565891472868,
+        "recall": 0.36666666666666664,
+        "f1": 0.3942652329749104,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.3467741935483871,
+        "recall": 0.2866666666666667,
+        "f1": 0.31386861313868614,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.36585365853658536,
+        "recall": 0.3,
+        "f1": 0.32967032967032966,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        60,
+        14,
+        7,
+        6,
+        22,
+        16,
+        8,
+        7,
+        10
+      ],
+      [
+        8,
+        80,
+        4,
+        4,
+        17,
+        13,
+        12,
+        6,
+        6
+      ],
+      [
+        15,
+        12,
+        39,
+        15,
+        14,
+        14,
+        15,
+        25,
+        1
+      ],
+      [
+        10,
+        15,
+        11,
+        57,
+        17,
+        9,
+        16,
+        7,
+        8
+      ],
+      [
+        6,
+        10,
+        1,
+        1,
+        111,
+        7,
+        5,
+        4,
+        5
+      ],
+      [
+        14,
+        10,
+        6,
+        11,
+        23,
+        55,
+        10,
+        14,
+        7
+      ],
+      [
+        8,
+        18,
+        11,
+        18,
+        20,
+        9,
+        43,
+        15,
+        8
+      ],
+      [
+        11,
+        14,
+        29,
+        10,
+        14,
+        6,
+        15,
+        45,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.9575,
+    "accuracy_on_segmented": 0.42645778938207135,
+    "macro_f1_on_segmented": 0.41570770136879653,
+    "model": "Random Forest",
+    "best_params": {
+      "max_features": "sqrt"
+    },
+    "validation_search": [
+      {
+        "params": {
+          "max_features": "sqrt"
+        },
+        "val_macro_f1": 0.40891317018742557,
+        "val_accuracy": 0.4166666666666667,
+        "fit_seconds": 4.05
+      },
+      {
+        "params": {
+          "max_features": 0.05
+        },
+        "val_macro_f1": 0.40316304513388557,
+        "val_accuracy": 0.4066666666666667,
+        "fit_seconds": 7.88
+      }
+    ],
+    "train_samples": 10297,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 56.97387565999975
+  },
+  "mlp": {
+    "n": 1200,
+    "accuracy": 0.39416666666666667,
+    "accuracy_95ci": [
+      0.365,
+      0.4225
+    ],
+    "balanced_accuracy": 0.39416666666666667,
+    "macro_precision": 0.4075141926061576,
+    "macro_recall": 0.39416666666666667,
+    "macro_f1": 0.39857135134125454,
+    "per_class": {
+      "palm": {
+        "precision": 0.4318181818181818,
+        "recall": 0.38,
+        "f1": 0.40425531914893614,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.49696969696969695,
+        "recall": 0.5466666666666666,
+        "f1": 0.5206349206349207,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.3360655737704918,
+        "recall": 0.2733333333333333,
+        "f1": 0.3014705882352941,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.44696969696969696,
+        "recall": 0.3933333333333333,
+        "f1": 0.41843971631205673,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.5056179775280899,
+        "recall": 0.6,
+        "f1": 0.5487804878048781,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.4051724137931034,
+        "recall": 0.31333333333333335,
+        "f1": 0.3533834586466165,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.3125,
+        "recall": 0.3,
+        "f1": 0.30612244897959184,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.325,
+        "recall": 0.3466666666666667,
+        "f1": 0.33548387096774196,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        57,
+        11,
+        12,
+        5,
+        16,
+        12,
+        13,
+        14,
+        10
+      ],
+      [
+        8,
+        82,
+        5,
+        9,
+        11,
+        6,
+        13,
+        10,
+        6
+      ],
+      [
+        13,
+        12,
+        41,
+        16,
+        8,
+        14,
+        19,
+        26,
+        1
+      ],
+      [
+        7,
+        10,
+        14,
+        59,
+        14,
+        9,
+        15,
+        14,
+        8
+      ],
+      [
+        6,
+        5,
+        10,
+        5,
+        90,
+        6,
+        12,
+        11,
+        5
+      ],
+      [
+        13,
+        13,
+        10,
+        10,
+        22,
+        47,
+        11,
+        17,
+        7
+      ],
+      [
+        14,
+        14,
+        10,
+        17,
+        12,
+        14,
+        45,
+        16,
+        8
+      ],
+      [
+        14,
+        18,
+        20,
+        11,
+        5,
+        8,
+        16,
+        52,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.9575,
+    "accuracy_on_segmented": 0.4116623150565709,
+    "macro_f1_on_segmented": 0.40751280329230855,
+    "model": "MLP",
+    "best_params": {
+      "alpha": 0.01
+    },
+    "validation_search": [
+      {
+        "params": {
+          "alpha": 0.0001
+        },
+        "val_macro_f1": 0.3963714897745908,
+        "val_accuracy": 0.395,
+        "fit_seconds": 3.33
+      },
+      {
+        "params": {
+          "alpha": 0.001
+        },
+        "val_macro_f1": 0.3961242370654867,
+        "val_accuracy": 0.39666666666666667,
+        "fit_seconds": 3.62
+      },
+      {
+        "params": {
+          "alpha": 0.01
+        },
+        "val_macro_f1": 0.4000809554372308,
+        "val_accuracy": 0.3983333333333333,
+        "fit_seconds": 4.2
+      }
+    ],
+    "train_samples": 10297,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 0.4995981249999204
+  }
+}

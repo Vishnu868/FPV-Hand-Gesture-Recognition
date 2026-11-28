@@ -3,10 +3,10 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
 data/
-dataset/
-models/
 outputs/
-*.pt
-*.joblib
+logs/
+camera.npz
+*.part
 .env

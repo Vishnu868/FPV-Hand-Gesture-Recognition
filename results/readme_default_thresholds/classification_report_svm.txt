@@ -1,0 +1,16 @@
+SVM (RBF) - readme_default_thresholds - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.5686    0.3867    0.4603       150
+        fist     0.4949    0.6467    0.5607       150
+       peace     0.3889    0.2800    0.3256       150
+        stop     0.4831    0.3800    0.4254       150
+        like     0.5506    0.6533    0.5976       150
+          ok     0.4485    0.4067    0.4266       150
+         one     0.3476    0.3800    0.3631       150
+       three     0.3741    0.3667    0.3704       150
+
+   micro avg     0.4569    0.4375    0.4470      1200
+   macro avg     0.4570    0.4375    0.4412      1200
+weighted avg     0.4570    0.4375    0.4412      1200

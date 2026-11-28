@@ -1,0 +1,16 @@
+SVM (RBF) - ablation/geometry - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.4000    0.3867    0.3932       150
+        fist     0.4877    0.5267    0.5064       150
+       peace     0.4508    0.3667    0.4044       150
+        stop     0.5974    0.3067    0.4053       150
+        like     0.4190    0.5000    0.4559       150
+          ok     0.2539    0.3267    0.2857       150
+         one     0.3481    0.3667    0.3571       150
+       three     0.3273    0.2400    0.2769       150
+
+   micro avg     0.3953    0.3775    0.3862      1200
+   macro avg     0.4105    0.3775    0.3856      1200
+weighted avg     0.4105    0.3775    0.3856      1200

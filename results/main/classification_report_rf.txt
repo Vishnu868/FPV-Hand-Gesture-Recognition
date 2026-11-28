@@ -1,0 +1,16 @@
+Random Forest - main - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.4969    0.5333    0.5145       150
+        fist     0.5185    0.6533    0.5782       150
+       peace     0.4887    0.4333    0.4594       150
+        stop     0.7083    0.4533    0.5528       150
+        like     0.5650    0.7533    0.6457       150
+          ok     0.5094    0.5400    0.5243       150
+         one     0.4909    0.3600    0.4154       150
+       three     0.5510    0.3600    0.4355       150
+
+   micro avg     0.5349    0.5108    0.5226      1200
+   macro avg     0.5411    0.5108    0.5157      1200
+weighted avg     0.5411    0.5108    0.5157      1200

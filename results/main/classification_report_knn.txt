@@ -1,0 +1,16 @@
+K-Nearest Neighbours - main - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.5612    0.5200    0.5398       150
+        fist     0.4925    0.6600    0.5641       150
+       peace     0.4724    0.4000    0.4332       150
+        stop     0.5455    0.4800    0.5106       150
+        like     0.6894    0.6067    0.6454       150
+          ok     0.4641    0.4733    0.4686       150
+         one     0.3961    0.4067    0.4013       150
+       three     0.5648    0.4067    0.4729       150
+
+   micro avg     0.5175    0.4942    0.5055      1200
+   macro avg     0.5232    0.4942    0.5045      1200
+weighted avg     0.5232    0.4942    0.5045      1200

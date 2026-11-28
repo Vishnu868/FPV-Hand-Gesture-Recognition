@@ -1,0 +1,16 @@
+SVM (RBF) - extension_fusion_grayhog_silhouette - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.9051    0.9533    0.9286       150
+        fist     0.9605    0.9733    0.9669       150
+       peace     0.6667    0.6667    0.6667       150
+        stop     0.9067    0.9067    0.9067       150
+        like     0.9481    0.9733    0.9605       150
+          ok     0.9028    0.8667    0.8844       150
+         one     0.8483    0.8200    0.8339       150
+       three     0.7347    0.7200    0.7273       150
+
+    accuracy                         0.8600      1200
+   macro avg     0.8591    0.8600    0.8594      1200
+weighted avg     0.8591    0.8600    0.8594      1200

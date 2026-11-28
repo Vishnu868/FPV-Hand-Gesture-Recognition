@@ -1,0 +1,16 @@
+MLP - extension_adaptive_skin - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.5789    0.6600    0.6168       150
+        fist     0.7971    0.7333    0.7639       150
+       peace     0.5079    0.4267    0.4638       150
+        stop     0.6383    0.6000    0.6186       150
+        like     0.6108    0.6800    0.6435       150
+          ok     0.5168    0.5133    0.5151       150
+         one     0.4535    0.5200    0.4845       150
+       three     0.6080    0.5067    0.5527       150
+
+   micro avg     0.5854    0.5800    0.5827      1200
+   macro avg     0.5889    0.5800    0.5824      1200
+weighted avg     0.5889    0.5800    0.5824      1200
