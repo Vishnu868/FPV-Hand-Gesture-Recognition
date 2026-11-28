@@ -18,7 +18,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from data import crop_roi, landmark_mask, load_landmarks, read_subset  # noqa: E402
-from segmentation import DEFAULT, SkinThresholds, clean_mask, dominant_contour, mask_iou, to_hsv  # noqa: E402
+from segmentation import (DEFAULT, SkinThresholds, clean_mask, dominant_contour, hand_mask, mask_iou,  # noqa: E402
+                          to_hsv)
 
 
 def prepare(rows, raw, n, seed=0):
@@ -31,14 +32,14 @@ def prepare(rows, raw, n, seed=0):
             continue
         img = cv2.imread(r["path"])
         roi = crop_roi(img, r["bbox"])
-        items.append((to_hsv(roi), landmark_mask(img.shape, r["bbox"], lms[r["image_id"]]), r["label"]))
+        items.append((to_hsv(roi), landmark_mask(img.shape, r["bbox"], lms[r["image_id"]]), r["label"], roi))
     return items
 
 
 def iou_for(items, th: SkinThresholds):
     ious, found = [], 0
     lo, hi = th.as_bounds()
-    for hsv, gt, _ in items:
+    for hsv, gt, _, _ in items:
         m = cv2.inRange(hsv, lo, hi)
         if th.h_wrap <= 180:
             m |= cv2.inRange(hsv, np.array([th.h_wrap, th.s_min, th.v_min], np.uint8),
@@ -75,11 +76,15 @@ def main():
     d_tr, d_found, _ = iou_for(train, DEFAULT)
     b_te, b_found, b_ious = iou_for(test, best)
     d_te, d_found_te, d_ious = iou_for(test, DEFAULT)
+    # extension: adaptive per-ROI back-projection seeded by the tuned thresholds
+    a_ious = [mask_iou(hand_mask(roi, best, method="adaptive"), gt) for _, gt, _, roi in test]
+    a_found = float(np.mean([hand_mask(roi, best, method="adaptive").any() for _, _, _, roi in test]))
     per_class = {}
-    for (_, _, lab), bi, di in zip(test, b_ious, d_ious):
-        per_class.setdefault(lab, [[], []])
+    for (_, _, lab, _), bi, di, ai in zip(test, b_ious, d_ious, a_ious):
+        per_class.setdefault(lab, [[], [], []])
         per_class[lab][0].append(bi)
         per_class[lab][1].append(di)
+        per_class[lab][2].append(ai)
 
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "skin_thresholds.json"), "w") as f:
@@ -91,13 +96,15 @@ def main():
                     "test_found_rate": d_found_te},
         "tuned": {"thresholds": best.__dict__, "train_miou": results[0][0], "test_miou": b_te,
                   "test_found_rate": b_found},
-        "test_miou_per_class": {k: {"tuned": float(np.mean(v[0])), "default": float(np.mean(v[1]))}
+        "adaptive_extension": {"test_miou": float(np.mean(a_ious)), "test_found_rate": a_found},
+        "test_miou_per_class": {k: {"tuned": float(np.mean(v[0])), "default": float(np.mean(v[1])),
+                                    "adaptive": float(np.mean(v[2]))}
                                 for k, v in per_class.items()},
         "top10": [{"train_miou": m, "found": fr, **t.__dict__} for m, fr, t in results[:10]],
     }
     with open(os.path.join(args.out, "skin_tuning.json"), "w") as f:
         json.dump(report, f, indent=2)
-    print(json.dumps({k: report[k] for k in ("default", "tuned")}, indent=2))
+    print(json.dumps({k: report[k] for k in ("default", "tuned", "adaptive_extension")}, indent=2))
 
 
 if __name__ == "__main__":

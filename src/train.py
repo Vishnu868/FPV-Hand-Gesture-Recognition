@@ -146,7 +146,7 @@ def latency_ms(pipe, X, n=200):
 
 # ----------------------------------------------------------------------------- experiment runner
 def run_experiment(tag, arr, feat, models, out_dir, log, cols=None, train_aug=True, save_prefix=None,
-                   thresholds=None):
+                   thresholds=None, method="fixed"):
     split, y = arr["split"], arr["label"]
     X = arr[feat] if cols is None else arr[feat][:, cols]
     tr = (split == "train") & (True if train_aug else arr["aug"] == 0)
@@ -177,7 +177,7 @@ def run_experiment(tag, arr, feat, models, out_dir, log, cols=None, train_aug=Tr
             md = os.path.join(out_dir, "models")
             os.makedirs(md, exist_ok=True)
             joblib.dump({"pipeline": pipe, "classes": CLASSES, "thresholds": thresholds, "feature": feat,
-                         "params": params}, os.path.join(md, f"{save_prefix}{name}.joblib"), compress=3)
+                         "params": params, "method": method}, os.path.join(md, f"{save_prefix}{name}.joblib"), compress=3)
     with open(os.path.join(out_dir, tag, "metrics.json"), "w") as f:
         json.dump(res, f, indent=2)
     return res
@@ -238,6 +238,21 @@ def main():
         arr_d, _ = build_features(args.raw, DEFAULT, n_aug=args.n_aug, workers=args.workers)
         summary["readme_default"] = run_experiment("readme_default_thresholds", arr_d, "main",
                                                    ["knn", "svm", "rf", "mlp"], args.out, log)
+
+    if want("adaptive"):
+        arr_a, _ = build_features(args.raw, th, n_aug=args.n_aug, workers=args.workers, method="adaptive")
+        summary["adaptive"] = run_experiment("extension_adaptive_skin", arr_a, "main", ["knn", "svm", "rf", "mlp"],
+                                             args.out, log, save_prefix="adaptive_", thresholds=th_d,
+                                             method="adaptive")
+
+    if want("fusion"):
+        # EXTENSION: grey-level HOG of the ROI + README silhouette features (zeros + flag when no hand blob)
+        arr_f = dict(arr)
+        main = np.nan_to_num(arr["main"], nan=0.0)
+        flag = np.isnan(arr["main"]).any(1, keepdims=True).astype(np.float32)
+        arr_f["fusion"] = np.hstack([arr["gray"], main, flag]).astype(np.float32)
+        summary["fusion"] = run_experiment("extension_fusion_grayhog_silhouette", arr_f, "fusion", ["svm", "mlp"],
+                                           args.out, log, save_prefix="fusion_", thresholds=th_d)
 
     old = {}
     sp = os.path.join(args.out, "summary.json")

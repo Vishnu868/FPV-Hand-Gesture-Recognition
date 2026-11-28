@@ -1,0 +1,16 @@
+MLP - main - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.5060    0.5600    0.5316       150
+        fist     0.6187    0.5733    0.5952       150
+       peace     0.5042    0.4000    0.4461       150
+        stop     0.5455    0.5200    0.5324       150
+        like     0.6935    0.5733    0.6277       150
+          ok     0.4698    0.4667    0.4682       150
+         one     0.3841    0.4200    0.4013       150
+       three     0.4648    0.4400    0.4521       150
+
+   micro avg     0.5175    0.4942    0.5055      1200
+   macro avg     0.5233    0.4942    0.5068      1200
+weighted avg     0.5233    0.4942    0.5068      1200

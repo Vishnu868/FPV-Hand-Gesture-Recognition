@@ -1,0 +1,16 @@
+K-Nearest Neighbours - baseline_rawpix - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.2874    0.3333    0.3086       150
+        fist     0.8102    0.7400    0.7735       150
+       peace     0.2797    0.2667    0.2730       150
+        stop     0.2460    0.3067    0.2730       150
+        like     0.5903    0.5667    0.5782       150
+          ok     0.3137    0.2133    0.2540       150
+         one     0.3219    0.3133    0.3176       150
+       three     0.2096    0.2333    0.2208       150
+
+    accuracy                         0.3717      1200
+   macro avg     0.3823    0.3717    0.3748      1200
+weighted avg     0.3823    0.3717    0.3748      1200

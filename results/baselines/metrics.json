@@ -1,0 +1,382 @@
+{
+  "majority": {
+    "n": 1200,
+    "accuracy": 0.12,
+    "accuracy_95ci": [
+      0.10083333333333333,
+      0.13833333333333334
+    ],
+    "balanced_accuracy": 0.12,
+    "macro_precision": 0.015706806282722512,
+    "macro_recall": 0.12,
+    "macro_f1": 0.027777777777777776,
+    "per_class": {
+      "palm": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.1256544502617801,
+        "recall": 0.96,
+        "f1": 0.2222222222222222,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        142,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        140,
+        10
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        146,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        145,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        145,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        144,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        140,
+        10
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        144,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.955,
+    "accuracy_on_segmented": 0.1256544502617801,
+    "macro_f1_on_segmented": 0.027906976744186046,
+    "model": "Majority class",
+    "best_params": {},
+    "validation_search": [
+      {
+        "params": {},
+        "val_macro_f1": 0.028366111951588502,
+        "val_accuracy": 0.125,
+        "fit_seconds": 0.0
+      }
+    ],
+    "train_samples": 10378,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 0
+  },
+  "stratified": {
+    "n": 1200,
+    "accuracy": 0.11166666666666666,
+    "accuracy_95ci": [
+      0.09414583333333333,
+      0.13085416666666663
+    ],
+    "balanced_accuracy": 0.11166666666666666,
+    "macro_precision": 0.11679329818796094,
+    "macro_recall": 0.11166666666666666,
+    "macro_f1": 0.11402486008039793,
+    "per_class": {
+      "palm": {
+        "precision": 0.09701492537313433,
+        "recall": 0.08666666666666667,
+        "f1": 0.09154929577464789,
+        "support": 150
+      },
+      "fist": {
+        "precision": 0.12857142857142856,
+        "recall": 0.12,
+        "f1": 0.12413793103448276,
+        "support": 150
+      },
+      "peace": {
+        "precision": 0.12318840579710146,
+        "recall": 0.11333333333333333,
+        "f1": 0.11805555555555555,
+        "support": 150
+      },
+      "stop": {
+        "precision": 0.11875,
+        "recall": 0.12666666666666668,
+        "f1": 0.12258064516129032,
+        "support": 150
+      },
+      "like": {
+        "precision": 0.13286713286713286,
+        "recall": 0.12666666666666668,
+        "f1": 0.1296928327645051,
+        "support": 150
+      },
+      "ok": {
+        "precision": 0.1111111111111111,
+        "recall": 0.09333333333333334,
+        "f1": 0.10144927536231885,
+        "support": 150
+      },
+      "one": {
+        "precision": 0.10596026490066225,
+        "recall": 0.10666666666666667,
+        "f1": 0.10631229235880399,
+        "support": 150
+      },
+      "three": {
+        "precision": 0.11688311688311688,
+        "recall": 0.12,
+        "f1": 0.11842105263157894,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        13,
+        26,
+        13,
+        22,
+        21,
+        16,
+        16,
+        15,
+        8
+      ],
+      [
+        13,
+        18,
+        19,
+        19,
+        13,
+        18,
+        17,
+        23,
+        10
+      ],
+      [
+        16,
+        12,
+        17,
+        17,
+        23,
+        16,
+        26,
+        19,
+        4
+      ],
+      [
+        22,
+        11,
+        18,
+        19,
+        18,
+        20,
+        18,
+        19,
+        5
+      ],
+      [
+        18,
+        16,
+        22,
+        17,
+        19,
+        13,
+        19,
+        21,
+        5
+      ],
+      [
+        12,
+        22,
+        20,
+        20,
+        16,
+        14,
+        21,
+        19,
+        6
+      ],
+      [
+        18,
+        20,
+        13,
+        27,
+        14,
+        12,
+        16,
+        20,
+        10
+      ],
+      [
+        22,
+        15,
+        16,
+        19,
+        19,
+        17,
+        18,
+        18,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "cm_labels": [
+      "palm",
+      "fist",
+      "peace",
+      "stop",
+      "like",
+      "ok",
+      "one",
+      "three",
+      "no_hand"
+    ],
+    "segmentation_success_rate": 0.955,
+    "accuracy_on_segmented": 0.1169284467713787,
+    "macro_f1_on_segmented": 0.11668774424127887,
+    "model": "Stratified random",
+    "best_params": {},
+    "validation_search": [
+      {
+        "params": {},
+        "val_macro_f1": 0.1312415837363323,
+        "val_accuracy": 0.13,
+        "fit_seconds": 0.0
+      }
+    ],
+    "train_samples": 10378,
+    "feature_dim": 1779,
+    "latency_ms_per_sample": 0
+  }
+}

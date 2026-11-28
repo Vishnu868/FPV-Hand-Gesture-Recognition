@@ -1,0 +1,16 @@
+Stratified random - baselines - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.0970    0.0867    0.0915       150
+        fist     0.1286    0.1200    0.1241       150
+       peace     0.1232    0.1133    0.1181       150
+        stop     0.1187    0.1267    0.1226       150
+        like     0.1329    0.1267    0.1297       150
+          ok     0.1111    0.0933    0.1014       150
+         one     0.1060    0.1067    0.1063       150
+       three     0.1169    0.1200    0.1184       150
+
+   micro avg     0.1169    0.1117    0.1142      1200
+   macro avg     0.1168    0.1117    0.1140      1200
+weighted avg     0.1168    0.1117    0.1140      1200

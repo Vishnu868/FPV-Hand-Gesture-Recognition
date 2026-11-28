@@ -1,0 +1,16 @@
+MLP - readme_default_thresholds - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.4318    0.3800    0.4043       150
+        fist     0.4970    0.5467    0.5206       150
+       peace     0.3361    0.2733    0.3015       150
+        stop     0.4470    0.3933    0.4184       150
+        like     0.5056    0.6000    0.5488       150
+          ok     0.4052    0.3133    0.3534       150
+         one     0.3125    0.3000    0.3061       150
+       three     0.3250    0.3467    0.3355       150
+
+   micro avg     0.4117    0.3942    0.4027      1200
+   macro avg     0.4075    0.3942    0.3986      1200
+weighted avg     0.4075    0.3942    0.3986      1200

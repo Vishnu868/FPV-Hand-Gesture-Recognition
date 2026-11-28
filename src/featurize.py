@@ -25,7 +25,7 @@ from segmentation import SkinThresholds
 
 def _process(task):
     cv2.setNumThreads(1)
-    path, bbox, lms, th_dict, copy_idx, seed = task
+    path, bbox, lms, th_dict, copy_idx, seed, method = task
     th = SkinThresholds(**th_dict)
     img = cv2.imread(path)
     if img is None:
@@ -36,7 +36,7 @@ def _process(task):
         rng = np.random.default_rng(seed)
         jitter = (rng.normal(0, 0.06), rng.normal(0, 0.06), rng.uniform(-0.2, 0.2))
         roi = augment(crop_roi(img, bbox, jitter=jitter), rng)
-    f = extract(roi, th)
+    f = extract(roi, th, method=method)
     oracle = None
     if copy_idx == 0 and len(lms) == 21:
         oracle = extract_from_mask(landmark_mask(img.shape, bbox, lms))
@@ -51,9 +51,11 @@ def _run_chunk(tasks):
     return [_process(t) for t in tasks]
 
 
-def build_features(raw_dir, th: SkinThresholds, n_aug=2, seed=0, workers=4, cache_dir="data/processed"):
+def build_features(raw_dir, th: SkinThresholds, n_aug=2, seed=0, workers=4, cache_dir="data/processed",
+                   method="fixed"):
     th_dict = {k: int(getattr(th, k)) for k in SkinThresholds.__dataclass_fields__}
-    key = hashlib.md5(json.dumps([th_dict, n_aug, seed], sort_keys=True).encode()).hexdigest()[:10]
+    key_obj = [th_dict, n_aug, seed] + ([method] if method != "fixed" else [])
+    key = hashlib.md5(json.dumps(key_obj, sort_keys=True).encode()).hexdigest()[:10]
     cache = os.path.join(cache_dir, f"features_{key}.npz")
     if os.path.exists(cache):
         return dict(np.load(cache, allow_pickle=False)), cache
@@ -64,7 +66,8 @@ def build_features(raw_dir, th: SkinThresholds, n_aug=2, seed=0, workers=4, cach
     for i, r in enumerate(rows):
         copies = 1 + (n_aug if r["split"] == "train" else 0)
         for k in range(copies):
-            tasks.append((r["path"], r["bbox"], lms[r["image_id"]], th_dict, k, seed * 1_000_003 + i * 97 + k))
+            tasks.append((r["path"], r["bbox"], lms[r["image_id"]], th_dict, k, seed * 1_000_003 + i * 97 + k,
+                          method))
             meta.append((r["image_id"], r["label"], r["split"], r["user_id"], k))
 
     chunks = _chunks(tasks, 64)
@@ -100,7 +103,7 @@ def build_features(raw_dir, th: SkinThresholds, n_aug=2, seed=0, workers=4, cach
         main=main, oracle=oracle, gray=gray, pix=pix,
         image_id=np.array([m[0] for m in meta]), label=np.array([m[1] for m in meta]),
         split=np.array([m[2] for m in meta]), user_id=np.array([m[3] for m in meta]),
-        aug=np.array([m[4] for m in meta]), thresholds=np.array(json.dumps(th_dict)),
+        aug=np.array([m[4] for m in meta]), thresholds=np.array(json.dumps(th_dict)), method=np.array(method),
     )
     os.makedirs(cache_dir, exist_ok=True)
     tmp = cache + ".part.npz"

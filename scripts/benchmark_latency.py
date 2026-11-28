@@ -32,7 +32,8 @@ def main():
     rows = [r for r in read_subset(args.raw) if r["split"] == "test"][: args.n]
     frames = [cv2.resize(crop_roi(cv2.imread(r["path"]), r["bbox"], out=480), (640, 480)) for r in rows]
     res = {"frames": len(frames), "frame_size": "640x480", "threads": 1, "cpu_count": os.cpu_count()}
-    for name in ("knn", "svm", "rf", "mlp", "baseline_grayhog_svm"):
+    names = ["knn", "svm", "rf", "mlp", "baseline_grayhog_svm", "adaptive_svm", "fusion_svm"]
+    for name in [n for n in names if os.path.exists(os.path.join(args.models, f"{n}.joblib"))]:
         rec = GestureRecognizer(os.path.join(args.models, f"{name}.joblib"))
         for f in frames[:10]:
             rec.predict(f)                                 # warm-up

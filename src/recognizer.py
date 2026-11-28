@@ -20,6 +20,7 @@ class GestureRecognizer:
         self.feature = bundle.get("feature", "main")
         th = bundle.get("thresholds")
         self.th = SkinThresholds(**th) if th else SkinThresholds()
+        self.method = bundle.get("method", "fixed")
         self.min_conf = min_conf
         self.K = self.dist = None
         if calib_path:
@@ -38,14 +39,21 @@ class GestureRecognizer:
         t["preprocess"] = time.perf_counter() - t0
 
         t0 = time.perf_counter()
-        if self.feature == "gray":
-            feat, roi = gray_hog_features(small), None
+        if self.feature == "gray":                     # baseline: no segmentation stage at all
+            feat, roi = None, None
         else:
-            roi = hand_roi(small, th=self.th)
+            roi = hand_roi(small, th=self.th, method=self.method)
             feat = None
         t["segmentation"] = time.perf_counter() - t0
         t0 = time.perf_counter()
-        if roi is not None:
+        if self.feature == "fusion":                   # extension: grey HOG + silhouette features + no-blob flag
+            sil = features_from_roi(roi) if roi is not None else None
+            n_sil = self.pipe.n_features_in_ - len(gray_hog_features(small)) - 1
+            feat = np.concatenate([gray_hog_features(small), sil if sil is not None else np.zeros(n_sil),
+                                   [0.0 if sil is not None else 1.0]])
+        elif self.feature == "gray":
+            feat = gray_hog_features(small)
+        elif roi is not None:
             feat = features_from_roi(roi)
         t["features"] = time.perf_counter() - t0
 

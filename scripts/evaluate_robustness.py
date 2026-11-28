@@ -38,6 +38,11 @@ def main():
     models = {n: joblib.load(os.path.join(args.models, f"{n}.joblib")) for n in ("knn", "svm", "rf", "mlp")}
     base = joblib.load(os.path.join(args.models, "baseline_grayhog_svm.joblib"))
     th = SkinThresholds(**models["svm"]["thresholds"])
+    adaptive = fusion = None
+    if os.path.exists(os.path.join(args.models, "fusion_svm.joblib")):
+        fusion = joblib.load(os.path.join(args.models, "fusion_svm.joblib"))
+    if os.path.exists(os.path.join(args.models, "adaptive_svm.joblib")):
+        adaptive = joblib.load(os.path.join(args.models, "adaptive_svm.joblib"))
     res = {}
     for pname, fn in PERTURBATIONS.items():
         imgs = [fn(im) for im in rois]
@@ -45,14 +50,23 @@ def main():
         dim = next(len(f) for f in feats if f is not None)
         X = np.stack([f if f is not None else np.full(dim, np.nan) for f in feats])
         G = np.stack([gray_hog_features(im) for im in imgs])
+        A = None
+        if adaptive is not None:
+            fa = [extract(im, th, method="adaptive") for im in imgs]
+            A = np.stack([f if f is not None else np.full(dim, np.nan) for f in fa])
         res[pname] = {"segmentation_success_rate": float(np.mean([f is not None for f in feats]))}
-        for n, b in list(models.items()) + [("grayhog_svm", base)]:
-            pred, _ = predict_all(b["pipeline"], G if n == "grayhog_svm" else X)
+        extra = [("grayhog_svm", base, G)]
+        if fusion is not None:
+            fu = np.hstack([G, np.nan_to_num(X, nan=0.0), np.isnan(X).any(1, keepdims=True)])
+            extra.append(("fusion_svm", fusion, fu))
+        extra += ([("adaptive_svm", adaptive, A)] if adaptive is not None else [])
+        for n, b, F in [(n, b, X) for n, b in models.items()] + extra:
+            pred, _ = predict_all(b["pipeline"], F)
             res[pname][n] = {"accuracy": float(np.mean(pred == y)),
                              "macro_f1": float(f1_score(y, pred, labels=CLASSES, average="macro", zero_division=0)),
                              "no_hand_rate": float(np.mean(pred == NO_HAND))}
         print(f"{pname:18s} seg {res[pname]['segmentation_success_rate']:.3f} | " +
-              " ".join(f"{n} {res[pname][n]['accuracy']:.3f}" for n in ("knn", "svm", "rf", "mlp", "grayhog_svm")),
+              " ".join(f"{n} {v['accuracy']:.3f}" for n, v in res[pname].items() if isinstance(v, dict)),
               flush=True)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "metrics.json"), "w") as f:

@@ -89,11 +89,29 @@ def fig_dataset(rows):
 # ----------------------------------------------------------------------------- pipeline stages
 def fig_pipeline(rows):
     th = load_thresholds(os.path.join(RES, "skin_thresholds.json"))
-    picks = []
-    for c in ["palm", "peace", "fist", "three"]:
-        picks.append(next(r for r in rows if r["label"] == c and r["split"] == "test"
-                          and int(r["image_id"][:2], 16) % 3 == 0))
-    lms = load_landmarks(RAW, picks)
+    test = [r for r in rows if r["split"] == "test"]
+    lms = load_landmarks(RAW, test)
+
+    def iou_of(r):
+        img = cv2.imread(r["path"])
+        roi = crop_roi(img, r["bbox"])
+        pred = np.zeros(roi.shape[:2], np.uint8)
+        c = dominant_contour(clean_mask(raw_skin_mask(roi, th)))
+        if c is not None:
+            cv2.drawContours(pred, [c], -1, 255, cv2.FILLED)
+        gt = landmark_mask(img.shape, r["bbox"], lms[r["image_id"]])
+        return np.logical_and(pred > 0, gt > 0).sum() / max(np.logical_or(pred > 0, gt > 0).sum(), 1)
+
+    # three typical successes and one typical failure (chosen by IoU against the landmark mask)
+    picks, kinds = [], []
+    for c, good in [("palm", True), ("peace", True), ("three", True), ("fist", False)]:
+        for r in test:
+            if r["label"] == c and len(lms[r["image_id"]]) == 21:
+                v = iou_of(r)
+                if (good and v > 0.6) or (not good and v < 0.1):
+                    picks.append(r)
+                    kinds.append("success" if good else "FAILURE")
+                    break
     titles = ["ROI (RGB)", "Hue channel", "Raw skin mask", "Opening + closing", "Contour, hull,\ndefects",
               "Canny edges", "HOG of silhouette", "Landmark mask\n(pseudo-GT)"]
     fig, axes = plt.subplots(len(picks), len(titles), figsize=(15, 8))
@@ -126,7 +144,7 @@ def fig_pipeline(rows):
             ax.set_xticks([]), ax.set_yticks([]), ax.grid(False)
             if i == 0:
                 ax.set_title(titles[j], fontsize=9)
-        axes[i, 0].set_ylabel(PRETTY[r["label"]], fontsize=10)
+        axes[i, 0].set_ylabel(f"{PRETTY[r['label']]}\n({kinds[i]})", fontsize=9.5)
     fig.tight_layout()
     save(fig, "pipeline_stages.png")
 
@@ -136,15 +154,17 @@ def fig_skin():
     pc = t["test_miou_per_class"]
     x = np.arange(len(CLASSES))
     fig, ax = plt.subplots(figsize=(8.5, 3.4))
-    for k, (key, lab) in enumerate([("default", "README default thresholds"), ("tuned", "Tuned on train (IoU)")]):
+    variants = [("default", "README default thresholds"), ("tuned", "Tuned on train (IoU)"),
+                ("adaptive", "Adaptive back-projection (extension)")]
+    for k, (key, lab) in enumerate(variants):
         v = [pc[c][key] for c in CLASSES]
-        ax.bar(x + (k - 0.5) * 0.38, v, 0.36, color=C[k], label=lab, edgecolor="white", linewidth=1)
+        ax.bar(x + (k - 1) * 0.27, v, 0.25, color=C[k], label=lab)
     ax.set_xticks(x, [PRETTY[c] for c in CLASSES], rotation=20)
     ax.set_ylabel("mean IoU vs landmark mask")
     ax.set_ylim(0, 1)
-    ax.legend(frameon=False, ncol=2, loc="upper left")
-    ax.set_title(f"Skin segmentation quality on the test split (mIoU {t['default']['test_miou']:.3f} -> "
-                 f"{t['tuned']['test_miou']:.3f})")
+    ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=8)
+    ax.set_title(f"Skin segmentation quality, test split (mIoU {t['default']['test_miou']:.2f} / "
+                 f"{t['tuned']['test_miou']:.2f} / {t['adaptive_extension']['test_miou']:.2f})")
     ax.grid(axis="x", visible=False)
     save(fig, "skin_segmentation_iou.png")
 
@@ -155,8 +175,10 @@ def fig_models(summary):
     rows = [("Majority class", base["majority"]), ("Stratified random", base["stratified"]),
             ("Raw pixels + KNN", base["pix_knn"]), ("Grey HOG + SVM\n(no segmentation)", base["grayhog_svm"])]
     rows += [(f"{lab}\n(README pipeline)", main[k]) for k, lab in MODELS]
-    rows += [("SVM on landmark mask\n(oracle segmentation)", summary["oracle"]["svm"])]
-    fig, ax = plt.subplots(figsize=(9, 5.2))
+    rows += [("Ext. A: adaptive skin\n+ SVM", summary["adaptive"]["svm"]),
+             ("Ext. B: grey HOG + silhouette\n+ SVM", summary["fusion"]["svm"]),
+             ("SVM on landmark mask\n(oracle segmentation)", summary["oracle"]["svm"])]
+    fig, ax = plt.subplots(figsize=(9, 6.2))
     y = np.arange(len(rows))
     acc = [r[1]["accuracy"] for r in rows]
     f1 = [r[1]["macro_f1"] for r in rows]
@@ -170,7 +192,7 @@ def fig_models(summary):
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
     ax.set_xlabel("test split (1,200 images, 8 classes, unseen people)")
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="upper right")
     ax.set_title("Classifier comparison on real HaGRIDv2 data")
     ax.grid(axis="y", visible=False)
     save(fig, "model_comparison.png")
@@ -250,18 +272,19 @@ def fig_ablation(summary):
 def fig_robustness():
     r = load("robustness/metrics.json")
     perts = list(r.keys())
-    names = [("svm", "SVM (README)"), ("mlp", "MLP (README)"), ("grayhog_svm", "Grey-HOG SVM")]
-    fig, ax = plt.subplots(figsize=(10, 3.8))
+    names = [("svm", "SVM (README)"), ("adaptive_svm", "Adaptive skin SVM (ext. A)"),
+             ("grayhog_svm", "Grey-HOG SVM (baseline)"), ("fusion_svm", "Fusion SVM (ext. B)")]
+    fig, ax = plt.subplots(figsize=(11, 4.2))
     x = np.arange(len(perts))
     for k, (key, lab) in enumerate(names):
-        ax.bar(x + (k - 1) * 0.26, [r[p][key]["accuracy"] for p in perts], 0.25, color=C[[0, 3, 6][k]], label=lab)
+        ax.bar(x + (k - 1.5) * 0.2, [r[p][key]["accuracy"] for p in perts], 0.19, color=C[k], label=lab)
     ax.plot(x, [r[p]["segmentation_success_rate"] for p in perts], "o-", color=INK, ms=4, lw=1.2,
             label="skin blob found (rate)")
     ax.set_xticks(x, [p.replace("_", "\n", 1) for p in perts], fontsize=8)
     ax.set_ylim(0, 1.05)
     ax.axhline(1 / len(CLASSES), color=MUTED, ls="--", lw=1)
     ax.set_ylabel("test accuracy")
-    ax.legend(frameon=False, ncol=4, fontsize=8.5, loc="upper right")
+    ax.legend(frameon=False, ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
     ax.set_title("Robustness to egocentric corruptions (one at a time, test split)")
     ax.grid(axis="x", visible=False)
     save(fig, "robustness.png")
@@ -269,9 +292,10 @@ def fig_robustness():
 
 def fig_latency():
     lat = load("latency.json")
-    names = [("knn", "KNN"), ("svm", "SVM"), ("rf", "RF"), ("mlp", "MLP"), ("baseline_grayhog_svm", "Grey-HOG SVM")]
+    names = [("knn", "KNN"), ("svm", "SVM"), ("rf", "RF"), ("mlp", "MLP"), ("baseline_grayhog_svm", "Grey-HOG SVM"),
+             ("adaptive_svm", "Adaptive SVM (A)"), ("fusion_svm", "Fusion SVM (B)")]
     stages = ["preprocess", "segmentation", "features", "classifier"]
-    fig, ax = plt.subplots(figsize=(8.5, 3.2))
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
     left = np.zeros(len(names))
     for k, s in enumerate(stages):
         v = np.array([lat[n][s]["mean_ms"] for n, _ in names])

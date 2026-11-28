@@ -1,0 +1,16 @@
+K-Nearest Neighbours - readme_default_thresholds - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.3885    0.3600    0.3737       150
+        fist     0.5132    0.5200    0.5166       150
+       peace     0.3106    0.2733    0.2908       150
+        stop     0.3962    0.4200    0.4078       150
+        like     0.5714    0.5333    0.5517       150
+          ok     0.3893    0.3400    0.3630       150
+         one     0.2829    0.2867    0.2848       150
+       three     0.3403    0.3267    0.3333       150
+
+   micro avg     0.3995    0.3825    0.3908      1200
+   macro avg     0.3990    0.3825    0.3902      1200
+weighted avg     0.3990    0.3825    0.3902      1200

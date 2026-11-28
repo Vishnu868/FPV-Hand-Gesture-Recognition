@@ -1,0 +1,16 @@
+Random Forest - readme_default_thresholds - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.4545    0.4000    0.4255       150
+        fist     0.4624    0.5333    0.4954       150
+       peace     0.3611    0.2600    0.3023       150
+        stop     0.4672    0.3800    0.4191       150
+        like     0.4664    0.7400    0.5722       150
+          ok     0.4264    0.3667    0.3943       150
+         one     0.3468    0.2867    0.3139       150
+       three     0.3659    0.3000    0.3297       150
+
+   micro avg     0.4265    0.4083    0.4172      1200
+   macro avg     0.4188    0.4083    0.4065      1200
+weighted avg     0.4188    0.4083    0.4065      1200

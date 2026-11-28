@@ -98,9 +98,9 @@ def feature_groups(n_total: int) -> dict:
     return {"geometry": slice(0, N_GEOM), "hu": slice(N_GEOM, N_GEOM + N_HU), "hog": slice(N_GEOM + N_HU, n_total)}
 
 
-def extract(bgr: np.ndarray, th=DEFAULT, size: int = 128, return_roi: bool = False):
+def extract(bgr: np.ndarray, th=DEFAULT, size: int = 128, return_roi: bool = False, method: str = "fixed"):
     """Full feature vector F (geometry, Hu1..7, HOG of the silhouette), or None if no hand is found."""
-    roi = hand_roi(bgr, size=size, th=th)
+    roi = hand_roi(bgr, size=size, th=th, method=method)
     if roi is None:
         return (None, None) if return_roi else None
     f = features_from_roi(roi)

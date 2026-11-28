@@ -1,0 +1,16 @@
+SVM (RBF) - baseline_grayhog - test split (n=1200; 'no_hand' = segmentation failure)
+
+              precision    recall  f1-score   support
+
+        palm     0.8994    0.9533    0.9256       150
+        fist     0.9667    0.9667    0.9667       150
+       peace     0.7007    0.6867    0.6936       150
+        stop     0.9048    0.8867    0.8956       150
+        like     0.9419    0.9733    0.9574       150
+          ok     0.9315    0.9067    0.9189       150
+         one     0.8205    0.8533    0.8366       150
+       three     0.7500    0.7000    0.7241       150
+
+    accuracy                         0.8658      1200
+   macro avg     0.8644    0.8658    0.8648      1200
+weighted avg     0.8644    0.8658    0.8648      1200

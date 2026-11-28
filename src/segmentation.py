@@ -70,7 +70,39 @@ def clean_mask(mask: np.ndarray, kernel=KERNEL, iterations: int = 2) -> np.ndarr
     return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=iterations)
 
 
-def skin_mask(bgr: np.ndarray, th: SkinThresholds = DEFAULT) -> np.ndarray:
+def adaptive_skin_mask(bgr: np.ndarray, th: SkinThresholds = DEFAULT, centre_frac: float = 0.3,
+                       bins=(30, 32)) -> np.ndarray:
+    """EXTENSION (not in the original README): per-ROI adaptive skin model by histogram back-projection.
+
+    1. seed  = fixed-threshold skin pixels inside a central disk (radius centre_frac * ROI size), where the
+               hand is in a hand-centred FPV ROI; falls back to the whole disk if too few pixels;
+    2. model = 2-D Hue-Saturation histograms of the seed (skin) and of the ROI border region (background);
+    3. P(skin | h, s) ~= H_skin / (H_skin + H_bg)  is back-projected onto every pixel, smoothed, and
+               binarised with Otsu's threshold, then cleaned with the same opening + closing.
+    The colour model is learnt from the current frame, so it adapts to the wearer's skin tone and lighting.
+    """
+    hsv = to_hsv(bgr)
+    fixed = raw_skin_mask(bgr, th) > 0
+    h, w = fixed.shape
+    yy, xx = np.mgrid[:h, :w]
+    centre = ((yy - h / 2) ** 2 + (xx - w / 2) ** 2) < (centre_frac * min(h, w)) ** 2
+    seed = fixed & centre
+    if seed.sum() < 50:
+        seed = centre
+    rng = [0, 180, 0, 256]
+    fg = cv2.calcHist([hsv], [0, 1], seed.astype(np.uint8) * 255, list(bins), rng)
+    bg = cv2.calcHist([hsv], [0, 1], (~centre).astype(np.uint8) * 255, list(bins), rng)
+    fg, bg = fg / (fg.sum() + 1e-6), bg / (bg.sum() + 1e-6)
+    ratio = (fg / (fg + bg + 1e-6) * 255).astype(np.float32)
+    bp = cv2.GaussianBlur(cv2.calcBackProject([hsv], [0, 1], ratio, rng, 1), (7, 7), 0)
+    _, m = cv2.threshold(bp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return clean_mask(m)
+
+
+def skin_mask(bgr: np.ndarray, th: SkinThresholds = DEFAULT, method: str = "fixed") -> np.ndarray:
+    """method = "fixed" (README: global HSV thresholds) or "adaptive" (per-ROI back-projection extension)."""
+    if method == "adaptive":
+        return adaptive_skin_mask(bgr, th)
     return clean_mask(raw_skin_mask(bgr, th))
 
 
@@ -119,18 +151,19 @@ def normalise_blob(shape, c, size: int = 128):
     return crop, c, (x, y, w, h)
 
 
-def hand_roi(bgr: np.ndarray, size: int = 128, th: SkinThresholds = DEFAULT, prefer_centre: bool = True):
+def hand_roi(bgr: np.ndarray, size: int = 128, th: SkinThresholds = DEFAULT, prefer_centre: bool = True,
+             method: str = "fixed"):
     """(normalised filled mask crop size x size, contour, bounding box) of the hand blob, or None."""
-    mask = skin_mask(bgr, th)
+    mask = skin_mask(bgr, th, method)
     c = dominant_contour(mask, prefer_centre=prefer_centre)
     if c is None:
         return None
     return normalise_blob(mask.shape, c, size)
 
 
-def hand_mask(bgr: np.ndarray, th: SkinThresholds = DEFAULT) -> np.ndarray:
+def hand_mask(bgr: np.ndarray, th: SkinThresholds = DEFAULT, method: str = "fixed") -> np.ndarray:
     """Filled mask of the selected hand blob in image coordinates (all zeros if none found)."""
-    mask = skin_mask(bgr, th)
+    mask = skin_mask(bgr, th, method)
     out = np.zeros_like(mask)
     c = dominant_contour(mask)
     if c is not None:
